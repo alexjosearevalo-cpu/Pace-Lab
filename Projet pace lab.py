@@ -62,8 +62,8 @@ deplacement_1 = Deplacement(Gui,Alpe_D_huez)
 deplacement_1.Temps()
 ## Calcul de la puissance a partir du temps
 def temps(P):
-    Gui.puissance = P                   # on change la puissance du cycliste
-    return deplacement_1.Temps()    # on lance la simulation et on renvoie le temps
+    Gui.puissance = P                   ## on change la puissance du cycliste
+    return deplacement_1.Temps()    ## on lance la simulation et on renvoie le temps
 t_cible=2159
 h=0.01
 def newton(f, df, P, precision = 0.1):
@@ -72,6 +72,7 @@ def newton(f, df, P, precision = 0.1):
       P = P - dP
       if abs(dP) < precision:
           return P, iterations
-def my_f(P):  return temps(P) − t_cible
-def my_df(P): return  (temps(P + h) − temps(P))/ h
-print(newton(my_f, my_df, 1))
+def my_f(P):  return temps(P) - t_cible
+def my_df(P): return  (temps(P + h) - temps(P))/ h
+print(newton(my_f, my_df, 450))
+

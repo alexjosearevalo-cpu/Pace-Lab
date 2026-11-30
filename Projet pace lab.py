@@ -43,6 +43,7 @@ class Deplacement : ##mouvement du cycliste
     def Temps(self,dt=0.01): ##calcul du temps avec Euler
         position = 0
         temps = 0
+        v0 = self.Cycliste.vitesse
         while position < self.Parcours.distance :
             self.Cycliste.vitesse = self.Cycliste.vitesse + self.acceleration()*dt
             position = position + self.Cycliste.vitesse*dt
@@ -53,6 +54,8 @@ class Deplacement : ##mouvement du cycliste
         print("Force aérodynamique :", self.F_air(), "N")
         print("Accélération :", self.acceleration(), "m/s²")
         print("Le temps pour parcourir",self.Parcours.distance,"m sur une pente de",self.Parcours.pente,"% est de",temps,"s.")
+        self.Cycliste.vitesse = v0
+        return temps 
 Gui = Cycliste(438,0,40,0.004,0.975,70.8,0.3) ## coefficient sur bitume
 Alpe_D_huez = Parcours(13700,8.12,3,0,1.104)
 deplacement_1 = Deplacement(Gui,Alpe_D_huez)
@@ -61,7 +64,7 @@ deplacement_1.Temps()
 def temps(P):
     Gui.puissance = P                   # on change la puissance du cycliste
     return deplacement_1.Temps()    # on lance la simulation et on renvoie le temps
-t_cible=2100
+t_cible=2159
 h=0.01
 def newton(f, df, P, precision = 0.1):
    for iterations in range(1, 30):
@@ -71,4 +74,4 @@ def newton(f, df, P, precision = 0.1):
           return P, iterations
 def my_f(P):  return temps(P) − t_cible
 def my_df(P): return  (temps(P + h) − temps(P))/ h
-print(newton(my_f, my_df, 0))
+print(newton(my_f, my_df, 1))

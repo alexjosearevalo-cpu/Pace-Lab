@@ -62,6 +62,27 @@ Gui = Cycliste(438,0,40,0.975,70.8,0.3)
 Alpe_D_huez = Parcours(13700,8.12,3,0,1.104,0.004) ## coefficient sur bitume
 deplacement_1 = Deplacement(Gui,Alpe_D_huez)
 deplacement_1.Temps()
+def graphique_temps_puissance(deplacement, cycliste):
+    puissances = []
+    temps = []
+    vitesse_initiale = cycliste.vitesse
+    for P in range(100, 501, 10):
+        cycliste.puissance = P   # Modification de la puissance
+        cycliste.vitesse = vitesse_initiale # Réinitialisation de la vitesse
+        # Lancement de la simulation
+        t = deplacement.Temps()
+        # Enregistrement des résultats
+        puissances.append(P)
+        temps.append(t)
+    # Création du graphique
+    plt.plot(puissances, temps, marker="o")
+    plt.xlabel("Puissance (W)")
+    plt.ylabel("Temps (s)")
+    plt.title("Temps en fonction de la puissance")
+    plt.grid()
+    plt.show()
+    return puissances, temps
+graphique_temps_puissance(deplacement_1, Gui)
 ## Calcul de la puissance a partir du temps
 def temps(P):
     Gui.puissance = P                   ## on change la puissance du cycliste

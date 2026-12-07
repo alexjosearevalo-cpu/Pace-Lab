@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import math as m
 ## création d'un parcourt test
 g=9.81 

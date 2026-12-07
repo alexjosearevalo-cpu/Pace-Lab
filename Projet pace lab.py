@@ -98,6 +98,31 @@ def newton(f, df, P, precision = 0.1):
 def my_f(P):  return temps(P) - t_cible
 def my_df(P): return  (temps(P + h) - temps(P))/ h
 print(newton(my_f, my_df, 450))
+def graphique_puissance_temps (deplacement, cycliste): 
+    puissances = []
+    temps = []
+    puissance_newton, iteration = newton(my_f, my_df, 450)
+    print("Puissance Newton :", puissance_newton)
+    for P in range(250, 501, 10):
+        cycliste.puissance = P   # Modification de la puissance
+        # Lancement de la simulation
+        t = deplacement.Temps()
+        # Enregistrement des résultats
+        puissances.append(P)
+        temps.append(t)
+    # Création du graphique
+    plt.plot(temps, puissances, marker="o")
+    plt.ylabel("Puissance (W)")
+    plt.xlabel("Temps (s)")
+    plt.axvline(t_cible, color="red", linestyle="--", label="Temps cible") # ajout du temps cible
+    plt.title("Puissances en fonction du temps")
+    plt.scatter(t_cible, puissance_newton, color="red", label="Solution Newton", s = 100,zorder= 5)
+    plt.grid()
+    plt.show()
+     
+    return puissances, temps
+graphique_puissance_temps(deplacement_1, Gui)
+
 class Route : ##route complete avec plusieurs sections 
     def __init__ (self, sections):
         self.sections = sections

@@ -161,3 +161,25 @@ for k in [0, 10, 20] :
     P = puissances_pente(ma_route, 300, k)
     t, W = ma_route.temps_total(Gui, P)
     print("k =", k, "-> puissances", P, ": temps", round(t, 1), "s, énergie", round(W/1000, 1), "kJ")
+def graphique_route(Route):
+    longueur = [0]
+    cote = [0]
+    distance_cumule = 0
+    altitude_cumule = 0
+    for section in Route.sections:
+        distance = section.distance
+        pente = section.pente
+        distance_cumule += distance
+        longueur.append(distance_cumule)
+        altitude = distance*pente /100
+        altitude_cumule += altitude
+        cote.append(altitude_cumule)
+#création du graphique   
+    plt.plot(longueur, cote)
+    plt.xlabel("distance m")
+    plt.ylabel("altitude en m")
+    plt.title("Schéma du parcours")
+    plt.grid()
+    plt.show()
+    return Route
+graphique_route(ma_route)

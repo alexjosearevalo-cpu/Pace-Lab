@@ -1,5 +1,5 @@
 from fitparse import FitFile
-
+from classe import Parcours
 def lire_fit(23675768269_ACTIVITY.fit):
     """Lit un fichier .fit et renvoie un dictionnaire de listes (sans points incomplets).
     Le temps est converti en secondes depuis le départ."""

@@ -19,7 +19,7 @@ class Cycliste :
         self.puissance= puissance
         self.position = position
         self.vitesse= vitesse/3.6 ##vitesse donne en km/h
-        self.resi_mvt = resi_mvt ## coefficient de résistance au movement 
+        self.resi_mvt = resi_mvt ## coefficient de résistance au mouvement 
         self.rendement = rendement ## coefficient de rendement 
         self.masse= masse
         self.CdA= CdA ##coefficient aerodinamique 

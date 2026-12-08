@@ -1,3 +1,4 @@
+from classe import Deplacement
 ## Création du parcours
 class Route : ##route complete avec plusieurs sections 
     def __init__ (self, sections):

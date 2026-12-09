@@ -2,25 +2,24 @@
 Création des différentes classes nécéssaire pour le projet.
 """
 g=9.81
-import math as m
+import math as m 
 ##création du parcours
 
 class Parcours :
-    def __init__ (self, distance, pente, vent, angle_v,p_air): 
+    def __init__ (self, distance, pente, vent, angle_v, p_air, resi_mvt): 
         self.distance = distance ## longueur de la section
         self.pente = pente ## pente constante de la section
         self.vent = vent/3.6 ## vent constant soufflant sur la section en km/h
         self.angle_v = angle_v ## angle par rapport au cycliste avec 0 = avant 
         self.p_air= p_air ## densite de l'air 
-
+        self.resi_mvt = resi_mvt ## coefficient de résistance au mouvement
 ##création du cycliste
 
 class Cycliste :
-    def __init__ (self, puissance, position, vitesse, resi_mvt,rendement,masse,CdA ):
+    def __init__ (self, puissance, position, vitesse, rendement, masse,CdA ):
         self.puissance= puissance
         self.position = position
-        self.vitesse= vitesse/3.6 ##vitesse donne en km/h
-        self.resi_mvt = resi_mvt ## coefficient de résistance au mouvement 
+        self.vitesse= vitesse/3.6 ##vitesse donne en km/h 
         self.rendement = rendement ## coefficient de rendement 
         self.masse= masse
         self.CdA= CdA ##coefficient aerodinamique 
@@ -37,7 +36,7 @@ class Deplacement :
         force_gravite = - self.Cycliste.masse*g * m.sin(m.atan(self.Parcours.pente/100))
         return force_gravite
     def F_resi_mvt(self):##force de la route empéchant d'avancer
-        force_resi = - self.Cycliste.resi_mvt * self.Cycliste. masse * g * m.cos(m.atan(self.Parcours.pente/100))
+        force_resi = - self.Parcours.resi_mvt * self.Cycliste. masse * g * m.cos(m.atan(self.Parcours.pente/100))
         return force_resi
     def F_air(self):## frottemment de l'air
         force_air = -1/2 * self.Parcours.p_air * self.Cycliste.CdA * (self.Cycliste.vitesse + self.Parcours.vent* m.cos(self.Parcours.angle_v))* abs(self.Cycliste.vitesse + self.Parcours.vent* m.cos(self.Parcours.angle_v))

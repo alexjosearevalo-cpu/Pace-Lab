@@ -1,14 +1,15 @@
 ##Création du graphique du temps en fonction de la puissance
-
-def graphique_temps_puissance(deplacement, cycliste):
+import plot as plt
+from classe import Deplacement, Cycliste
+def graphique_temps_puissance(Deplacement, Cycliste):
     puissances = []
     temps = []
-    vitesse_initiale = cycliste.vitesse
+    vitesse_initiale = Cycliste.vitesse
     for P in range(100, 501, 10):
-        cycliste.puissance = P   # Modification de la puissance
-        cycliste.vitesse = vitesse_initiale # Réinitialisation de la vitesse
+        Cycliste.puissance = P   # Modification de la puissance
+        Cycliste.vitesse = vitesse_initiale # Réinitialisation de la vitesse
         # Lancement de la simulation
-        t = deplacement.Temps()
+        t = Deplacement.Temps()
         # Enregistrement des résultats
         puissances.append(P)
         temps.append(t)
@@ -22,6 +23,9 @@ def graphique_temps_puissance(deplacement, cycliste):
     return puissances, temps
 
 ##Création du graphique de la puissance en fonction du temps
+from methode import newton
+from methode import my_f, my_df,t_cible
+
 def graphique_puissance_temps (deplacement, cycliste): 
     puissances = []
     temps = []

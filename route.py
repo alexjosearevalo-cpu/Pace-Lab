@@ -1,4 +1,4 @@
-from classe import Deplacement
+from classe import Deplacement, Cycliste
 ## Création du parcours
 class Route : ##route complete avec plusieurs sections 
     def __init__ (self, sections):
@@ -8,12 +8,12 @@ class Route : ##route complete avec plusieurs sections
         for section in self.sections :
             total += section.distance #calculer la distance totale 
         return total
-    def temps_total(self, cycliste, puissances):
+    def temps_total(self, Cycliste, puissances):
         total = 0
         energie = 0
         for section, P in zip(self.sections, puissances) :
-            cycliste.puissance = P                 ## puissance de CETTE section
-            dep = Deplacement(cycliste, section)
+            Cycliste.puissance = P                 ## puissance de CETTE section
+            dep = Deplacement(Cycliste, section)
             t = dep.Temps(remettre=False)          ## temps de la section
             total += t
             energie += P*t                         ## travail = puissance x temps

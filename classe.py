@@ -2,6 +2,7 @@
 Création des différentes classes nécéssaire pour le projet.
 """
 g=9.81
+import math as m
 ##création du parcours
 
 class Parcours :

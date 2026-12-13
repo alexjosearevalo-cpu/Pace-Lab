@@ -45,19 +45,21 @@ class Deplacement :
     def acceleration(self): ## acceleration totale
         acceleration = (1/self.Cycliste.masse)*(self.F_motrice() + self.F_gravite() + self.F_resi_mvt()+ self.F_air())
         return acceleration
-    def Temps(self,dt=0.01): ##calcul du temps avec Euler
+    def Temps(self,dt=0.01,remettre=True,afficher=False): ##calcul du temps avec Euler
         position = 0
         temps = 0
         v0 = self.Cycliste.vitesse
-        while position < self.Parcours.distance :
+        while position <= self.Parcours.distance :
             self.Cycliste.vitesse = self.Cycliste.vitesse + self.acceleration()*dt
             position = position + self.Cycliste.vitesse*dt
             temps = temps + dt
-        print("Force motrice :", self.F_motrice(), "N")
-        print("Force gravité :", self.F_gravite(), "N")
-        print("Force résistance :", self.F_resi_mvt(), "N")
-        print("Force aérodynamique :", self.F_air(), "N")
-        print("Accélération :", self.acceleration(), "m/s²")
-        print("Le temps pour parcourir",self.Parcours.distance,"m sur une pente de",self.Parcours.pente,"% est de",temps,"s.")
-        self.Cycliste.vitesse = v0
+        if afficher :
+            print("Force motrice :", self.F_motrice(), "N")
+            print("Force gravité :", self.F_gravite(), "N")
+            print("Force résistance :", self.F_resi_mvt(), "N")
+            print("Force aérodynamique :", self.F_air(), "N")
+            print("Accélération :", self.acceleration(), "m/s²")
+            print("Le temps pour parcourir",self.Parcours.distance,"m sur une pente de",self.Parcours.pente,"% est de",temps,"s.")
+        if remettre :
+            self.Cycliste.vitesse = v0
         return temps 

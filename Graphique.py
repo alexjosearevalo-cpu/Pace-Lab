@@ -1,5 +1,5 @@
 ##Création du graphique du temps en fonction de la puissance
-import plot as plt
+import matplotlib.pyplot as plt
 from classe import Deplacement, Cycliste
 def graphique_temps_puissance(Deplacement, Cycliste):
     puissances = []
@@ -23,13 +23,13 @@ def graphique_temps_puissance(Deplacement, Cycliste):
     return puissances, temps
 
 ##Création du graphique de la puissance en fonction du temps
-from methode import newton
-from methode import my_f, my_df,t_cible
+from méthode import newton
+from méthode import my_f, my_df,t_cible
 
 def graphique_puissance_temps (deplacement, cycliste): 
     puissances = []
     temps = []
-    puissance_newton, iteration = newton(my_f, my_df, 450)
+    puissance_newton, iteration = newton(my_f, my_df, 450, deplacement)
     print("Puissance Newton :", puissance_newton)
     for P in range(250, 501, 10):
         cycliste.puissance = P   # Modification de la puissance

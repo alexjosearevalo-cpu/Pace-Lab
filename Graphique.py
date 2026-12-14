@@ -75,3 +75,49 @@ def graphique_route(Route):
     plt.grid()
     plt.show()
     return Route
+##Graphique des données réelles du fichier .fit (altitude et puissance le long de la sortie)
+def graphique_donnees_fit(donnees):
+    distance_km = []
+    for d in donnees["distance"]:
+        distance_km.append(d/1000)
+    plt.subplot(2, 1, 1)
+    plt.plot(distance_km, donnees["altitude"])
+    plt.ylabel("altitude (m)")
+    plt.title("Données réelles du fichier .fit")
+    plt.grid()
+    plt.subplot(2, 1, 2)
+    plt.plot(distance_km, donnees["puissance"], linewidth=0.5)
+    plt.xlabel("distance (km)")
+    plt.ylabel("puissance (W)")
+    plt.grid()
+    plt.show()
+
+##Comparaison du temps mesuré et du temps prédit pour chaque kilomètre
+def graphique_comparaison_km(route, cycliste, puissances, temps_mesures):
+    temps_predits = []
+    for section, P in zip(route.sections, puissances):
+        cycliste.puissance = P   ## puissance mesurée sur ce km
+        dep = Deplacement(cycliste, section)
+        temps_predits.append(dep.Temps(0.1, remettre=False))   ## la vitesse passe au km suivant
+    km = list(range(1, len(temps_mesures) + 1))
+    plt.plot(km, temps_mesures, marker="o", label="temps mesuré")
+    plt.plot(km, temps_predits, marker="o", label="temps prédit")
+    plt.xlabel("kilomètre")
+    plt.ylabel("temps sur le km (s)")
+    plt.title("Temps mesuré et temps prédit pour chaque km")
+    plt.legend()
+    plt.grid()
+    plt.show()
+    return temps_predits
+
+##Comparaison de la stratégie réelle et d'une stratégie P_i = P0 + k*pente_i
+def graphique_strategie(route, puissances_reelles, puissances_optimisees):
+    km = list(range(1, len(route.sections) + 1))
+    plt.plot(km, puissances_reelles, marker="o", label="puissance réelle")
+    plt.plot(km, puissances_optimisees, marker="o", label="stratégie P0 + k*pente")
+    plt.xlabel("kilomètre")
+    plt.ylabel("puissance moyenne sur le km (W)")
+    plt.title("Stratégie réelle et stratégie optimisée")
+    plt.legend()
+    plt.grid()
+    plt.show()

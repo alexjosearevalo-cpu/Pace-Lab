@@ -58,3 +58,9 @@ graphique_route(route_1)
 
 ##Profil de la route réelle
 graphique_route(route_reelle)
+##Graphiques des données réelles
+graphique_donnees_fit(donnees)
+cycliste_reel.vitesse = v_depart   ## on repart avec la vitesse du premier point
+graphique_comparaison_km(route_reelle, cycliste_reel, puissances_reelles, temps_mesures)
+## stratégie optimisée : P0 et k = 20 sont ceux du dernier tour de la boucle d'optimisation
+graphique_strategie(route_reelle, puissances_reelles, puissances_pente(route_reelle, P0, k))

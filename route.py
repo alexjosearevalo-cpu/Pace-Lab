@@ -13,7 +13,7 @@ class Route : ##route complète avec plusieurs sections
             total += section.distance ## on additionne les longueurs
         return total
 
-    def temps_total(self, cycliste, puissances):
+    def temps_total(self, cycliste, puissances, dt=0.01):
         """Enchaîne les sections (la vitesse de fin de l'une est la vitesse de départ
         de la suivante). Renvoie le temps total (s) et l'énergie dépensée (J)."""
         total = 0
@@ -21,7 +21,7 @@ class Route : ##route complète avec plusieurs sections
         for section, P in zip(self.sections, puissances) :
             cycliste.puissance = P ## puissance de CETTE section
             dep = Deplacement(cycliste, section)
-            t = dep.Temps(remettre=False) ## temps de la section
+            t = dep.Temps(dt, remettre=False) ## temps de la section
             total += t
             energie += P*t ## travail = puissance x temps
         return total, energie
@@ -33,5 +33,3 @@ def puissances_pente(route, P0, k):
         P = max(P0 + k*section.pente, 0) ## pas de puissance négative
         puissances.append(P)
     return puissances
-
-

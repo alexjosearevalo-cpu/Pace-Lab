@@ -23,8 +23,8 @@ class Cycliste :
         self.rendement = rendement ## coefficient de rendement 
         self.masse= masse
         self.CdA= CdA ##coefficient aerodinamique 
- ##Calcul de l'accélération et du temps en tout point       
-
+     
+## Création d'une classe qui donne l'accélération 
 class Deplacement : 
     def __init__ (self,Cycliste,Parcours):
               self.Cycliste = Cycliste
@@ -32,7 +32,7 @@ class Deplacement :
     def F_motrice(self) : ## quantité de force pour avancer
         force_motrice = (self.Cycliste.puissance * self.Cycliste.rendement)/self.Cycliste.vitesse
         return force_motrice
-    def F_gravite(self): ## force généré par la grvité sur le cycliste
+    def F_gravite(self): ## force généré par la gravité sur le cycliste
         force_gravite = - self.Cycliste.masse*g * m.sin(m.atan(self.Parcours.pente/100))
         return force_gravite
     def F_resi_mvt(self):##force de la route empéchant d'avancer
@@ -63,8 +63,8 @@ class Deplacement :
         if remettre :
             self.Cycliste.vitesse = v0
         return temps 
-
-class Route : ##route complète avec plusieurs sections
+## Création de la route totale
+class Route : 
     def __init__ (self, sections):
         self.sections = sections ## liste d'objets Parcours
 
@@ -74,13 +74,11 @@ class Route : ##route complète avec plusieurs sections
             total += section.distance ## on additionne les longueurs
         return total
 
-    def temps_total(self, cycliste, puissances, dt=0.01):
-        """Enchaîne les sections (la vitesse de fin de l'une est la vitesse de départ
-        de la suivante). Renvoie le temps total (s) et l'énergie dépensée (J)."""
+    def temps_total(self, cycliste, puissances, dt=0.01): # Calcul du temps total et de l'énergie totale dépensée
         total = 0
         energie = 0
         for section, P in zip(self.sections, puissances) :
-            cycliste.puissance = P ## puissance de CETTE section
+            cycliste.puissance = P ## puissance de cette section
             dep = Deplacement(cycliste, section)
             t = dep.Temps(dt, remettre=False) ## temps de la section
             total += t

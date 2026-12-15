@@ -36,8 +36,6 @@ def graphique_puissance_temps (deplacement, cycliste):
   
 # Lancement de la simulation
         t = deplacement.Temps()
- 
-# Enregistrement des résultats
         puissances.append(P)
         temps.append(t)
   
@@ -75,6 +73,7 @@ def graphique_route(Route):
     plt.grid()
     plt.show()
     return Route
+
 ##Graphique des données réelles du fichier .fit (altitude et puissance le long de la sortie)
 def graphique_donnees_fit(donnees):
     distance_km = []

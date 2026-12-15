@@ -4,8 +4,9 @@ Projet informatique et methodes mathematiques Lphys1202
 ## Lancer le projet
 ```
 python main.py
-Il faut lancer toutes les sections sauf main puis sélectionner les groupes de lignes voulues dans main.
-```
+````
+Il faut lancer tout les fichiers sauf main puis sélectionner les apports des différents fichiers et enfin les groupes de lignes voulues dans main. 
+
 Il faut la bibliothèque `matplotlib`. La bibliothèque `fitparse` (licence MIT) est déjà incluse dans le dossier `fitparse/` : aucune installation nécessaire.
 
 ## Fichiers

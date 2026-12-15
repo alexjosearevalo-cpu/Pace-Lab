@@ -22,3 +22,11 @@ def my_f(P, Deplacement):
     return temps(P, Deplacement) - t_cible
 def my_df(P, Deplacement): 
     return  (temps(P + h, Deplacement) - temps(P, Deplacement))/ h
+
+def puissances_pente(route, P0, k):
+    """Stratégie de l'énoncé : P_i = P0 + k * pente_i (pente en %, k en W/%)."""
+    puissances = []
+    for section in route.sections :
+        P = max(P0 + k*section.pente, 0) ## pas de puissance négative
+        puissances.append(P)
+    return puissances

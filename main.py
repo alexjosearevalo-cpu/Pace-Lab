@@ -1,5 +1,4 @@
 from classe import Cycliste,Deplacement, Parcours, Route
-
 from méthode import newton,my_f,my_df,puissances_pente
 from donnees_fit import lire_fit, decouper_par_km
 from Graphique import graphique_temps_puissance, graphique_puissance_temps, graphique_route,graphique_comparaison_km,graphique_strategie,graphique_donnees_fit

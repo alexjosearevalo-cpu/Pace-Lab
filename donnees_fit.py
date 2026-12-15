@@ -1,8 +1,12 @@
+"""
+Fichier qui lit les données du .fit
+"""
+
 from fitparse import FitFile
 from classe import Parcours
-def lire_fit(nom_fichier):
-    """Lit un fichier .fit et renvoie un dictionnaire de listes (sans points incomplets).
-    Le temps est converti en secondes depuis le départ."""
+
+##fontion qui lit le fichier
+def lire_fit(nom_fichier): ## renvois un dictionnaire de liste avec le temps en secondes
     donnees = {"temps": [], "distance": [], "altitude": [], "vitesse": [], "puissance": []}
     for record in FitFile(nom_fichier).get_messages("record"):
         temps = record.get_value("timestamp")
@@ -10,8 +14,8 @@ def lire_fit(nom_fichier):
         altitude = record.get_value("enhanced_altitude")
         vitesse = record.get_value("enhanced_speed")
         puissance = record.get_value("power")
-        if None in [temps, distance, altitude, vitesse, puissance] : ## une valeur manque
-            continue                                                  ## on saute ce point
+        if None in [temps, distance, altitude, vitesse, puissance] : ##  si une valeur manque on passe
+            continue                                                   
         donnees["temps"].append(temps)
         donnees["distance"].append(distance)
         donnees["altitude"].append(altitude)
@@ -21,6 +25,8 @@ def lire_fit(nom_fichier):
     t0 = donnees["temps"][0]
     donnees["temps"] = [(t - t0).total_seconds() for t in donnees["temps"]]
     return donnees
+
+##fonction qui séquence le fichier pour en faire des sections 
 def decouper_par_km(donnees):
     indices=[0]
     km=1
@@ -49,8 +55,3 @@ def decouper_par_km(donnees):
         sections.append(Parcours(longueur, pente, 0, 0, 1.1, 0.004))
     return sections, puissances, temps_mesures
 
-def lire_poids(nom_fichier):
-    """Renvoie le poids du cycliste (kg) enregistré dans son profil Garmin (message user_profile)."""
-    for message in FitFile(nom_fichier).get_messages("user_profile"):
-        poids = message.get_value("weight")
-    return poids

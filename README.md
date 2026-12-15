@@ -7,7 +7,7 @@ python main.py
 ````
 Il faut lancer tout les fichiers sauf main puis sélectionner les apports des différents fichiers et enfin les groupes de lignes voulues dans main. 
 
-Il faut la bibliothèque `matplotlib`. La bibliothèque `fitparse` (licence MIT) est déjà incluse dans le dossier `fitparse/` : aucune installation nécessaire.
+Il faut la bibliothèque `matplotlib`. La bibliothèque `fitparse` (licence MIT) est déjà incluse dans le dossier `fitparse/` : aucune installation nécessaire. La bibliothèque `math`. 
 
 ## Fichiers
 - `classe.py` : classes `Parcours`, `Cycliste`, `Deplacement` (forces et méthode d'Euler)

@@ -1,3 +1,7 @@
+"""
+Fichier qui lance les simulations
+"""
+
 from classe import Cycliste,Deplacement, Parcours, Route
 from méthode import newton,my_f,my_df,puissances_pente
 from donnees_fit import lire_fit, decouper_par_km
@@ -32,12 +36,14 @@ graphique_route(route_1)
 donnees = lire_fit("23675768269_ACTIVITY.fit")
 sections, puissances_reelles, temps_mesures = decouper_par_km(donnees)
 route_reelle = Route(sections)
-cycliste_reel = Cycliste(200, 0, 20, 0.975, 78, 0.3)   ## masse 78 kg = hypothèse
+cycliste_reel = Cycliste(200, 0, 0, 0.975, 78, 0.3)   ## masse 78 kg = hypothèse
+
 ## données du cycliste lues dans le fichier .fit
-cycliste_reel.vitesse = donnees["vitesse"][0]   ## vitesse au premier point (déjà en m/s)
+cycliste_reel.vitesse = donnees["vitesse"][0]   ## vitesse au premier point 
 v_depart = cycliste_reel.vitesse
 t_predit, energie = route_reelle.temps_total(cycliste_reel, puissances_reelles)
 print("Temps mesuré :", sum(temps_mesures), "s / temps prédit :", t_predit, "s")
+
 ## temps mesuré sans les arrêts (le simulateur ne s'arrête jamais)
 temps_mouvement = 0
 for q in range(len(donnees["temps"]) - 1):
@@ -46,7 +52,7 @@ for q in range(len(donnees["temps"]) - 1):
         temps_mouvement = temps_mouvement + dt
 print("Temps mesuré sans les arrêts :", temps_mouvement, "s")
 
-##Optimisation : stratégie P_i = P0 + k*pente_i sur la route réelle, avec la MEME énergie que le cycliste
+##Optimisation : stratégie P_i = P0 + k*pente_i sur la route réelle
 for k in [0, 5, 10, 15, 20] :
     P0 = sum(puissances_reelles)/len(puissances_reelles)
     for essai in range(5) :   ## on ajuste P0 pour dépenser la même énergie que le cycliste réel
@@ -58,9 +64,13 @@ for k in [0, 5, 10, 15, 20] :
 
 ##Profil de la route réelle
 graphique_route(route_reelle)
-##Graphiques des données réelles
+
+##Création du graphiques des données réelles
 graphique_donnees_fit(donnees)
 cycliste_reel.vitesse = v_depart   ## on repart avec la vitesse du premier point
+
+##Création du graphique de la comparaison entre les temps mesurés et prédits
 graphique_comparaison_km(route_reelle, cycliste_reel, puissances_reelles, temps_mesures)
-## stratégie optimisée : P0 et k = 20 sont ceux du dernier tour de la boucle d'optimisation
+
+##Création du grphique de la comparaison de puissance entre les données et le simulateur avec k = 20 et P0 initial
 graphique_strategie(route_reelle, puissances_reelles, puissances_pente(route_reelle, P0, k))

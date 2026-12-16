@@ -7,7 +7,7 @@ python main.py
 ````
 Pour lancer les différentes simulations, dans le main il faut importer les fichiers puis sélectionner les parties voulues.  
 
-Il faut la bibliothèque `matplotlib`. La bibliothèque `fitparse` (licence MIT) est déjà incluse dans le dossier `fitparse/` : aucune installation nécessaire. La bibliothèque `math`. 
+Il faut la bibliothèque `matplotlib`. La bibliothèque `fitparse` est déjà incluse dans le dossier `fitparse/` : aucune installation nécessaire. La bibliothèque `math`. 
 
 ## Fichiers
 - `classe.py` : classes `Parcours`, `Cycliste`, `Deplacement` (forces et méthode d'Euler)

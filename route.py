@@ -19,7 +19,7 @@ class Route : ##route complète avec plusieurs sections
         total = 0
         energie = 0
         for section, P in zip(self.sections, puissances) :
-            cycliste.puissance = P ## puissance de CETTE section
+            cycliste.puissance = P ## puissance de cette section
             dep = Deplacement(cycliste, section)
             t = dep.Temps(dt, remettre=False) ## temps de la section
             total += t
